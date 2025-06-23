@@ -95,8 +95,7 @@ func RunLoad(cli *cli.Context) error {
 func makeTx(node string) string {
 	tx := make([]byte, 40)
 	if _, err := crand.Read(tx); err != nil {
-		// Fallback to math/rand if crypto/rand fails
-		mrand.Read(tx)
+		panic(fmt.Sprintf("failed to generate random transaction: %v", err))
 	}
 	hexTx := common.BytesToHash(tx).Hex()
 	return fmt.Sprintf("http://%s/broadcast_tx_commit?tx=\"%s\"", node, hexTx)

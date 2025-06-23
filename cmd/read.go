@@ -50,7 +50,7 @@ func printEntryNum(e *datastreamer.FileEntry, c *datastreamer.StreamClient, _ *d
 		return fmt.Errorf("received nil entry")
 	}
 
-	kind := "unknown"
+	var kind string
 	switch e.Type {
 	case 1:
 		kind = "block start"
