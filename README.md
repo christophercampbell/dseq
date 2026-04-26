@@ -196,3 +196,7 @@ make help
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
+
+---
+
+_Porpoise Claude update: 2026-04-26 01:03 UTC_
